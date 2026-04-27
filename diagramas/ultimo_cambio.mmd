@@ -1,0 +1,9 @@
+flowchart LR
+    A["main.py: carga .env.local"] --> B["Inicializa OpenAI con API key"]
+    B --> C["Crea Agent() y define herramientas"]
+    C --> D["Bucle de entrada de usuario"]
+    D --> E["Llama a client.responses.create con modelo moonshotai/kimi-k2-instruct-0905"]
+    E --> F["Agent procesa respuesta"]
+    F --> G["Si hay llamada a herramienta, ejecuta función local"]
+    G --> H["Agrega resultado al historial y repite"]
+    F --> I["Si no hay herramienta, muestra respuesta final"]

@@ -1,0 +1,11 @@
+flowchart TD
+    A[Start] --> B[Receive Groq response]
+    B --> C{Response contains tool call?}
+    C -- Yes --> D[Execute local tool]
+    D --> E[Append minimal assistant tool call message]
+    E --> F[Append tool result message]
+    F --> G[Retry request with updated history]
+    G --> H{New response contains tool call?}
+    H -- Yes --> D
+    H -- No --> I[Print final assistant reply]
+    C -- No --> I
